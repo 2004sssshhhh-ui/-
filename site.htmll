@@ -1,0 +1,320 @@
+<!DOCTYPE html><!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>작품 소개 페이지</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #0e0e12;
+      color: #e4e4eb;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      line-height: 1.65;
+      padding: 20px 16px 60px;
+    }
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      padding: 32px 16px;
+      border-bottom: 1px solid #252530;
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: #ff6b8b;
+      border: 1px solid #ff6b8b55;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: 14px;
+      color: #9a9aa8;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 10px 6px;
+      background: #181820;
+      border: 1px solid #2a2a36;
+      color: #9a9aa8;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #262634;
+      color: #ffffff;
+      border-color: #6c63ff;
+    }
+    .panel {
+      display: none;
+      background: #15151c;
+      border: 1px solid #252530;
+      border-radius: 14px;
+      padding: 22px 18px;
+    }
+    .panel.active { display: block; }
+    h2 {
+      font-size: 17px;
+      color: #ffffff;
+      margin-bottom: 12px;
+      border-left: 3px solid #6c63ff;
+      padding-left: 10px;
+    }
+    p {
+      font-size: 14px;
+      color: #cfcfe0;
+      margin-bottom: 14px;
+    }
+    .card {
+      background: #1d1d26;
+      border: 1px solid #2c2c3a;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+    .card-meta {
+      font-size: 12px;
+      color: #8f8fa3;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">BL STORY GUIDE</span>
+      <h1>여기에 작품 제목 입력</h1>
+      <p class="subtitle">작품의 핵심 분위기를 한 줄로 소개하는 문구</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('world', this)">세계관</button>
+      <button class="tab-btn" onclick="openTab('char', this)">등장인물</button>
+      <button class="tab-btn" onclick="openTab('guide', this)">안내사항</button>
+    </div>
+
+    <div id="world" class="panel active">
+      <h2>세계관 및 배경</h2>
+      <p>여기에 작품의 시대적·공간적 배경과 핵심 설정을 작성합니다.</p>
+      <div class="card">
+        <div class="card-title">핵심 키워드 / 설정</div>
+        <p style="margin:0;">용어나 세계관 규칙을 정리해 두는 공간입니다.</p>
+      </div>
+    </div>
+
+    <div id="char" class="panel">
+      <h2>등장인물 소개</h2>
+      <div class="card">
+        <div class="card-title">캐릭터 A</div>
+        <div class="card-meta">나이 · 직업 · 키 · 키워드</div>
+        <p style="margin:0;">외형 묘사, 성격, 말투, 관계성을 작성합니다.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">캐릭터 B</div>
+        <div class="card-meta">나이 · 직업 · 키 · 키워드</div>
+        <p style="margin:0;">외형 묘사, 성격, 말투, 관계성을 작성합니다.</p>
+      </div>
+    </div>
+
+    <div id="guide" class="panel">
+      <h2>작품 안내 & 주의사항</h2>
+      <p>• 작품에 대한 안내 문구나 주의사항을 작성합니다.</p>
+      <p>• 필요한 내용을 자유롭게 추가해 주세요.</p>
+    </div>
+  </div>
+
+  <script>
+    function openTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
+
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>작품 소개 페이지</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #0e0e12;
+      color: #e4e4eb;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      line-height: 1.65;
+      padding: 20px 16px 60px;
+    }
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      padding: 32px 16px;
+      border-bottom: 1px solid #252530;
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: #ff6b8b;
+      border: 1px solid #ff6b8b55;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: 14px;
+      color: #9a9aa8;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 10px 6px;
+      background: #181820;
+      border: 1px solid #2a2a36;
+      color: #9a9aa8;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #262634;
+      color: #ffffff;
+      border-color: #6c63ff;
+    }
+    .panel {
+      display: none;
+      background: #15151c;
+      border: 1px solid #252530;
+      border-radius: 14px;
+      padding: 22px 18px;
+    }
+    .panel.active { display: block; }
+    h2 {
+      font-size: 17px;
+      color: #ffffff;
+      margin-bottom: 12px;
+      border-left: 3px solid #6c63ff;
+      padding-left: 10px;
+    }
+    p {
+      font-size: 14px;
+      color: #cfcfe0;
+      margin-bottom: 14px;
+    }
+    .card {
+      background: #1d1d26;
+      border: 1px solid #2c2c3a;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+    .card-meta {
+      font-size: 12px;
+      color: #8f8fa3;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">BL STORY GUIDE</span>
+      <h1>여기에 작품 제목 입력</h1>
+      <p class="subtitle">작품의 핵심 분위기를 한 줄로 소개하는 문구</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('world', this)">세계관</button>
+      <button class="tab-btn" onclick="openTab('char', this)">등장인물</button>
+      <button class="tab-btn" onclick="openTab('guide', this)">안내사항</button>
+    </div>
+
+    <div id="world" class="panel active">
+      <h2>세계관 및 배경</h2>
+      <p>여기에 작품의 시대적·공간적 배경과 핵심 설정을 작성합니다.</p>
+      <div class="card">
+        <div class="card-title">핵심 키워드 / 설정</div>
+        <p style="margin:0;">용어나 세계관 규칙을 정리해 두는 공간입니다.</p>
+      </div>
+    </div>
+
+    <div id="char" class="panel">
+      <h2>등장인물 소개</h2>
+      <div class="card">
+        <div class="card-title">캐릭터 A</div>
+        <div class="card-meta">나이 · 직업 · 키 · 키워드</div>
+        <p style="margin:0;">외형 묘사, 성격, 말투, 관계성을 작성합니다.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">캐릭터 B</div>
+        <div class="card-meta">나이 · 직업 · 키 · 키워드</div>
+        <p style="margin:0;">외형 묘사, 성격, 말투, 관계성을 작성합니다.</p>
+      </div>
+    </div>
+
+    <div id="guide" class="panel">
+      <h2>작품 안내 & 주의사항</h2>
+      <p>• 작품에 대한 안내 문구나 주의사항을 작성합니다.</p>
+      <p>• 필요한 내용을 자유롭게 추가해 주세요.</p>
+    </div>
+  </div>
+
+  <script>
+    function openTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
